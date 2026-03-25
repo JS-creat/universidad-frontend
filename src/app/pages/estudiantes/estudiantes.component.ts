@@ -20,6 +20,10 @@ import { RouterModule } from '@angular/router';
           <button (click)="cerrarSesion()" style="padding:.4rem .8rem; background:#e74c3c; color:white; border:none; border-radius:4px; cursor:pointer">
             Cerrar sesión
           </button>
+          <button (click)="generarError()"
+            style="padding:.4rem .8rem; background:#8e44ad; color:white; border:none; border-radius:4px; cursor:pointer; margin-left:.5rem">
+            Generar Error
+          </button>
         </div>
       </div>
 
@@ -149,4 +153,13 @@ export class EstudiantesComponent implements OnInit {
   cerrarSesion() {
     this.auth.logout();
   }
+
+  generarError() {
+  this.api.crear('generar-error', {}).subscribe({
+    next: () => {},
+    error: () => {
+      alert('Error generado y guardado en la BD');
+    }
+  });
+}
 }
